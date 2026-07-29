@@ -96,43 +96,9 @@
                     <value>ctype::FlowstepVariant/cname::MessageEndEvent/version::1.1.0</value>
                 </ifl:property>
             </bpmn2:extensionElements>
-            <bpmn2:incoming>SequenceFlow_196</bpmn2:incoming>
+            <bpmn2:incoming>SequenceFlow_198</bpmn2:incoming>
             <bpmn2:messageEventDefinition/>
         </bpmn2:endEvent>
-        <bpmn2:callActivity id="CallActivity_195" name="Content Modifier 1">
-            <bpmn2:extensionElements>
-                <ifl:property>
-                    <key>bodyType</key>
-                    <value>expression</value>
-                </ifl:property>
-                <ifl:property>
-                    <key>propertyTable</key>
-                    <value/>
-                </ifl:property>
-                <ifl:property>
-                    <key>headerTable</key>
-                    <value>&lt;row&gt;&lt;cell id='Action'&gt;Create&lt;/cell&gt;&lt;cell id='Type'&gt;constant&lt;/cell&gt;&lt;cell id='Value'&gt;test demo between SAP IS and GitHub&lt;/cell&gt;&lt;cell id='Default'&gt;&lt;/cell&gt;&lt;cell id='Name'&gt;SAPIS_GIT&lt;/cell&gt;&lt;cell id='Datatype'&gt;&lt;/cell&gt;&lt;/row&gt;</value>
-                </ifl:property>
-                <ifl:property>
-                    <key>wrapContent</key>
-                    <value>${body}</value>
-                </ifl:property>
-                <ifl:property>
-                    <key>componentVersion</key>
-                    <value>1.6</value>
-                </ifl:property>
-                <ifl:property>
-                    <key>activityType</key>
-                    <value>Enricher</value>
-                </ifl:property>
-                <ifl:property>
-                    <key>cmdVariantUri</key>
-                    <value>ctype::FlowstepVariant/cname::Enricher/version::1.6.3</value>
-                </ifl:property>
-            </bpmn2:extensionElements>
-            <bpmn2:incoming>SequenceFlow_13</bpmn2:incoming>
-            <bpmn2:outgoing>SequenceFlow_196</bpmn2:outgoing>
-        </bpmn2:callActivity>
         <bpmn2:callActivity id="CallActivity_5" name="ProductPayload">
             <bpmn2:extensionElements>
                 <ifl:property>
@@ -208,7 +174,7 @@
         </bpmn2:callActivity>
         <bpmn2:startEvent id="StartEvent_4" name="Start Timer 1">
             <bpmn2:outgoing>SequenceFlow_6</bpmn2:outgoing>
-            <bpmn2:timerEventDefinition id="TimerEventDefinition_747292">
+            <bpmn2:timerEventDefinition id="TimerEventDefinition_412601">
                 <bpmn2:extensionElements>
                     <ifl:property>
                         <key>scheduleKey</key>
@@ -273,12 +239,66 @@
                 </ifl:property>
             </bpmn2:extensionElements>
             <bpmn2:incoming>SequenceFlow_8</bpmn2:incoming>
-            <bpmn2:outgoing>SequenceFlow_13</bpmn2:outgoing>
+            <bpmn2:outgoing>SequenceFlow_200</bpmn2:outgoing>
         </bpmn2:callActivity>
-        <bpmn2:sequenceFlow id="SequenceFlow_196" sourceRef="CallActivity_195" targetRef="EndEvent_2"/>
+        <bpmn2:callActivity id="CallActivity_197" name="Write 1">
+            <bpmn2:extensionElements>
+                <ifl:property>
+                    <key>visibility</key>
+                    <value>global</value>
+                </ifl:property>
+                <ifl:property>
+                    <key>alert</key>
+                    <value>2</value>
+                </ifl:property>
+                <ifl:property>
+                    <key>encrypt</key>
+                    <value>false</value>
+                </ifl:property>
+                <ifl:property>
+                    <key>expire</key>
+                    <value>30</value>
+                </ifl:property>
+                <ifl:property>
+                    <key>messageId</key>
+                    <value/>
+                </ifl:property>
+                <ifl:property>
+                    <key>componentVersion</key>
+                    <value>1.7</value>
+                </ifl:property>
+                <ifl:property>
+                    <key>override</key>
+                    <value>false</value>
+                </ifl:property>
+                <ifl:property>
+                    <key>activityType</key>
+                    <value>DBstorage</value>
+                </ifl:property>
+                <ifl:property>
+                    <key>cmdVariantUri</key>
+                    <value>ctype::FlowstepVariant/cname::put/version::1.7.1</value>
+                </ifl:property>
+                <ifl:property>
+                    <key>operation</key>
+                    <value>put</value>
+                </ifl:property>
+                <ifl:property>
+                    <key>storageName</key>
+                    <value>ProductDS</value>
+                </ifl:property>
+                <ifl:property>
+                    <key>includeMessageHeaders</key>
+                    <value>false</value>
+                </ifl:property>
+            </bpmn2:extensionElements>
+            <bpmn2:incoming>SequenceFlow_200</bpmn2:incoming>
+            <bpmn2:outgoing>SequenceFlow_198</bpmn2:outgoing>
+        </bpmn2:callActivity>
         <bpmn2:sequenceFlow id="SequenceFlow_8" sourceRef="CallActivity_5" targetRef="CallActivity_7"/>
         <bpmn2:sequenceFlow id="SequenceFlow_6" sourceRef="StartEvent_4" targetRef="CallActivity_5"/>
-        <bpmn2:sequenceFlow id="SequenceFlow_13" sourceRef="CallActivity_7" targetRef="CallActivity_195"/>
+        <bpmn2:sequenceFlow id="SequenceFlow_200" sourceRef="CallActivity_7" targetRef="CallActivity_197"/>
+        <bpmn2:sequenceFlow id="SequenceFlow_198" sourceRef="CallActivity_197" targetRef="EndEvent_2"/>
     </bpmn2:process>
     <bpmndi:BPMNDiagram id="BPMNDiagram_1" name="Default Collaboration Diagram">
         <bpmndi:BPMNPlane bpmnElement="Collaboration_1" id="BPMNPlane_1">
@@ -297,8 +317,8 @@
             <bpmndi:BPMNShape bpmnElement="Participant_Process_1" id="BPMNShape_Participant_Process_1">
                 <dc:Bounds height="137.0" width="726.0" x="245.0" y="60.0"/>
             </bpmndi:BPMNShape>
-            <bpmndi:BPMNShape bpmnElement="CallActivity_195" id="BPMNShape_CallActivity_195">
-                <dc:Bounds height="60.0" width="100.0" x="685.0" y="110.0"/>
+            <bpmndi:BPMNShape bpmnElement="CallActivity_197" id="BPMNShape_CallActivity_197">
+                <dc:Bounds height="60.0" width="100.0" x="695.0" y="110.0"/>
             </bpmndi:BPMNShape>
             <bpmndi:BPMNEdge bpmnElement="SequenceFlow_6" id="BPMNEdge_SequenceFlow_6" sourceElement="BPMNShape_StartEvent_4" targetElement="BPMNShape_CallActivity_5">
                 <di:waypoint x="315.0" xsi:type="dc:Point" y="140.0"/>
@@ -308,13 +328,13 @@
                 <di:waypoint x="475.0" xsi:type="dc:Point" y="140.0"/>
                 <di:waypoint x="535.0" xsi:type="dc:Point" y="140.0"/>
             </bpmndi:BPMNEdge>
-            <bpmndi:BPMNEdge bpmnElement="SequenceFlow_13" id="BPMNEdge_SequenceFlow_13" sourceElement="BPMNShape_CallActivity_7" targetElement="BPMNShape_CallActivity_195">
-                <di:waypoint x="585.0" xsi:type="dc:Point" y="140.0"/>
-                <di:waypoint x="735.0" xsi:type="dc:Point" y="140.0"/>
+            <bpmndi:BPMNEdge bpmnElement="SequenceFlow_198" id="BPMNEdge_SequenceFlow_198" sourceElement="BPMNShape_CallActivity_197" targetElement="BPMNShape_EndEvent_2">
+                <di:waypoint x="795.0" xsi:type="dc:Point" y="140.0"/>
+                <di:waypoint x="855.0" xsi:type="dc:Point" y="140.0"/>
             </bpmndi:BPMNEdge>
-            <bpmndi:BPMNEdge bpmnElement="SequenceFlow_196" id="BPMNEdge_SequenceFlow_196" sourceElement="BPMNShape_CallActivity_195" targetElement="BPMNShape_EndEvent_2">
-                <di:waypoint x="735.0" xsi:type="dc:Point" y="140.0"/>
-                <di:waypoint x="871.0" xsi:type="dc:Point" y="140.0"/>
+            <bpmndi:BPMNEdge bpmnElement="SequenceFlow_200" id="BPMNEdge_SequenceFlow_200" sourceElement="BPMNShape_CallActivity_7" targetElement="BPMNShape_CallActivity_197">
+                <di:waypoint x="635.0" xsi:type="dc:Point" y="140.0"/>
+                <di:waypoint x="695.0" xsi:type="dc:Point" y="140.0"/>
             </bpmndi:BPMNEdge>
         </bpmndi:BPMNPlane>
     </bpmndi:BPMNDiagram>

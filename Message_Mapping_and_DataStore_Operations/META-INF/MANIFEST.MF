@@ -3,7 +3,7 @@ Bundle-ManifestVersion: 2
 Bundle-Name: Mapping Demo
 Bundle-SymbolicName: Message_Mapping_and_DataStore_Operations; singleton
  :=true
-Bundle-Version: 1.0.2
+Bundle-Version: 1.0.3
 SAP-BundleType: IntegrationFlow
 SAP-NodeType: IFLMAP
 SAP-RuntimeProfile: iflmap
